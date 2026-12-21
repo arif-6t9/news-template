@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f4f6fb">
+  <title>News Poster Studio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-mark">N</div>
+    <div><h1>News Poster Studio</h1><p>এক জায়গায় তৈরি করুন প্রিমিয়াম নিউজ পোস্টার</p></div>
+    <span class="top-pill">POSTER EDITOR</span>
+  </header>
+
+  <main class="workspace">
+    <section class="panel editor">
+      <div class="section-heading">
+        <div><span class="eyebrow">CUSTOMIZE</span><h2>পোস্টার এডিটর</h2></div>
+        <span class="step">01 / 02</span>
+      </div>
+
+      <label class="field-label" for="newsPhoto">নিউজের ছবি</label>
+      <label class="upload-box" for="newsPhoto"><span class="upload-icon">＋</span><span><strong>ছবি আপলোড করুন</strong><small>আপলোডের পর Crop / Resize করতে পারবেন</small></span></label>
+      <input id="newsPhoto" type="file" accept="image/*" hidden>
+
+      <label class="field-label" for="headline">নিউজের শিরোনাম</label>
+      <textarea id="headline" rows="4" maxlength="220" placeholder="এখানে নিউজের শিরোনাম লিখুন..."></textarea>
+      <div class="helper-row"><small>শিরোনাম পোস্টারের খালি অংশে দেখা যাবে</small><small id="charCount">0/220</small></div>
+
+      <div class="two-col">
+        <div><label class="field-label" for="dateMode">তারিখ</label><select id="dateMode"><option value="auto">আজকের তারিখ (অটো)</option><option value="manual">নিজে লিখব</option></select></div>
+        <div><label class="field-label" for="manualDate">নিজের তারিখ</label><input id="manualDate" type="text" placeholder="যেমন: ১৯ ডিসেম্বর ২০২৬" disabled></div>
+      </div>
+
+      <label class="field-label" for="logoPhoto">লোগো (ঐচ্ছিক)</label>
+      <label class="upload-box compact" for="logoPhoto"><span class="upload-icon">＋</span><span><strong>নিজস্ব লোগো আপলোড</strong><small>আপলোডের পর Crop / Resize করতে পারবেন</small></span></label>
+      <input id="logoPhoto" type="file" accept="image/*" hidden>
+
+      <label class="field-label" for="sponsorPhoto">স্পনসর ছবি / লোগো</label>
+      <label class="upload-box compact" for="sponsorPhoto"><span class="upload-icon">＋</span><span><strong>স্পনসর ছবি আপলোড</strong><small>আপলোডের পর Crop / Resize করতে পারবেন</small></span></label>
+      <input id="sponsorPhoto" type="file" accept="image/*" hidden>
+
+      <div class="actions"><button class="btn secondary" id="resetBtn" type="button">রিসেট</button><button class="btn primary" id="downloadBtn" type="button"><span>↓</span> PNG ডাউনলোড</button></div>
+      <p class="privacy-note">আপনার ছবি এই ব্রাউজারেই প্রসেস হবে। কোনো সার্ভারে পাঠানো হয় না।</p>
+    </section>
+
+    <section class="preview-column">
+      <div class="preview-heading"><div><span class="eyebrow">LIVE CANVAS</span><h2>লাইভ প্রিভিউ</h2></div><span class="live-dot">LIVE</span></div>
+      <div class="preview-frame"><canvas id="poster" width="1122" height="1402" aria-label="News poster preview"></canvas></div>
+      <p class="preview-tip">পরিবর্তন সঙ্গে সঙ্গে দেখা যাবে। ডাউনলোড হবে উচ্চ রেজোলিউশনের PNG ফাইল।</p>
+    </section>
+  </main>
+
+  <div class="modal" id="cropModal" aria-hidden="true">
+    <div class="crop-dialog">
+      <div class="crop-head"><div><span class="eyebrow">IMAGE ADJUSTMENT</span><h2 id="cropTitle">ছবি Crop / Resize</h2></div><button class="close-btn" id="cancelCrop" type="button" aria-label="Close">×</button></div>
+      <p class="crop-description">ছবির জুম ও অবস্থান ঠিক করে নিন। নিচের প্রিভিউ অনুযায়ী ছবিটি পোস্টারে বসবে।</p>
+      <div class="crop-preview-wrap"><canvas id="cropPreview" width="720" height="450"></canvas></div>
+      <div class="crop-controls">
+        <label>Zoom <strong id="zoomValue">1.0×</strong><input id="zoom" type="range" min="1" max="3" step="0.05" value="1"></label>
+        <label>Horizontal position<input id="posX" type="range" min="0" max="100" value="50"></label>
+        <label>Vertical position<input id="posY" type="range" min="0" max="100" value="50"></label>
+        <label class="fit-option"><input id="fitMode" type="checkbox"> পুরো ছবি দেখান (Crop নয়)</label>
+      </div>
+      <div class="crop-actions"><button class="btn secondary" id="cancelCrop2" type="button">বাতিল</button><button class="btn primary" id="applyCrop" type="button">ছবি ব্যবহার করুন</button></div>
+    </div>
+  </div>
+  <footer>News Poster Studio <span>•</span> Designed for easy news graphics creation</footer>
+  <script src="app.js"></script>
+</body>
+</html>
